@@ -22,7 +22,7 @@ Este es un proyecto sencillo y práctico creado con el objetivo de tener una her
 
 ```bash
 # Clonar el repositorio
-git clone https://github.com/TuUsuario/generador-contrasenas.git
+git clone https://github.com/EliezerBD/SecureGen.git
 
 # Abrir el archivo
 # Simplemente doble clic en index.html
