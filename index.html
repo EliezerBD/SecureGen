@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Matrix Generator | Premium Password Tool</title>
+
+    <!-- Meta Tags SEO -->
+    <meta name="description"
+        content="Generador de contraseñas seguro con entropía humana y diseño estilo Matrix. Crea claves militares imposibles de crackear.">
+
+    <!-- Google Fonts (Optimizado con font-display) -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles (Ahora incluye todo, carga instantánea sin bibliotecas externas) -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Fondo Matrix dinámico -->
+    <canvas id="matrix-bg"></canvas>
+
+    <div id="main-container" class="cyber-container">
+
+        <!-- Barra de Entropía (Caos) -->
+        <div id="entropy-bar-container">
+            <div id="entropy-bar"></div>
+        </div>
+        <div class="entropy-label" id="entropy-text">RECOLECTANDO CAOS: 0%</div>
+
+        <!-- Cabecera -->
+        <div class="text-center z-20 mt-2">
+            <h1 class="text-3xl font-bold tracking-widest text-green-500">
+                SECURE<span class="text-white">GEN</span>
+            </h1>
+            <p class="text-xxs text-green-700 mt-1 uppercase tracking-widest font-bold">Protocolo de Entropía Humana
+                v2.0</p>
+        </div>
+
+        <!-- Visualizador de Contraseña -->
+        <div class="relative z-20">
+            <div
+                class="absolute -top-2 left-2 bg-black px-2 text-xxs text-green-500 border border-green-900 rounded flex justify-between w-[95%]">
+                <span>OUTPUT_STREAM</span>
+                <span id="strength-meter" class="animate-pulse">0 BITS</span>
+            </div>
+            <canvas id="passCanvas" width="600" height="100" title="Click para copiar"></canvas>
+            <div class="text-center text-xxs text-green-800 mt-2 font-bold tracking-widest animate-pulse uppercase">
+                [ Click para copiar ]
+            </div>
+        </div>
+
+        <!-- Controles de Configuración -->
+        <div class="flex-col flex gap-6 z-20">
+            <!-- Longitud -->
+            <div>
+                <div class="flex justify-between mb-2 items-end">
+                    <label class="text-xxs text-green-400 font-bold uppercase">Longitud</label>
+                    <span id="lengthDisplay" class="text-2xl font-bold text-white">16</span>
+                </div>
+                <input type="range" id="lengthSlider" min="8" max="45" value="16">
+            </div>
+
+            <!-- Conjunto de Caracteres -->
+            <div class="grid grid-cols-2 gap-3">
+                <label class="check-item">
+                    <input type="checkbox" id="incUpper" checked class="cyber-check" onchange="regenerate()">
+                    <span class="label-text">MAYÚSCULAS</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" id="incLower" checked class="cyber-check" onchange="regenerate()">
+                    <span class="label-text">MINÚSCULAS</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" id="incNum" checked class="cyber-check" onchange="regenerate()">
+                    <span class="label-text">NÚMEROS</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" id="incSym" checked class="cyber-check" onchange="regenerate()">
+                    <span class="label-text">SÍMBOLOS</span>
+                </label>
+            </div>
+
+            <!-- Filtros Avanzados -->
+            <div class="flex justify-center pt-4" style="border-top: 1px solid rgba(0,255,0,0.1)">
+                <label class="flex items-center gap-3 cursor-pointer">
+                    <input type="checkbox" id="noAmbiguous" class="cyber-check" onchange="regenerate()">
+                    <span class="label-text text-green-600">EVITAR AMBIGÜEDAD (I, 1, l, 0, O)</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Acción Principal -->
+        <button onclick="generateAndAnimate()" class="btn-glitch">
+            // REGENERAR
+        </button>
+
+        <p class="text-xxs text-green-900 text-center z-20 uppercase opacity-80">
+            Mueve el cursor para inyectar caos
+        </p>
+
+        <!-- Efectos Visuales -->
+        <div class="scanline"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js" defer></script>
+</body>
+
+</html>

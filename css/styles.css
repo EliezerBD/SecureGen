@@ -1,0 +1,349 @@
+/* RESET & BASE STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    color: #0f0;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Fondo Matrix */
+#matrix-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Contenedor Principal */
+.cyber-container {
+    position: relative;
+    z-index: 10;
+    background: rgba(0, 5, 0, 0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid #004400;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    width: 90%;
+    max-width: 500px;
+    padding: 2rem;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow: hidden;
+    transition: all 0.5s ease;
+}
+
+.cyber-container.charged {
+    border-color: #00ff00;
+    box-shadow: 0 0 40px rgba(0, 255, 0, 0.15), inset 0 0 20px rgba(0, 100, 0, 0.2);
+}
+
+/* UTILITIES (Reemplazando Tailwind) */
+.text-center {
+    text-align: center;
+}
+
+.z-20 {
+    z-index: 20;
+}
+
+.mt-1 {
+    margin-top: 0.25rem;
+}
+
+.mt-2 {
+    margin-top: 0.5rem;
+}
+
+.mb-2 {
+    margin-bottom: 0.5rem;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.items-end {
+    align-items: flex-end;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.gap-3 {
+    gap: 0.75rem;
+}
+
+.gap-6 {
+    gap: 1.5rem;
+}
+
+.relative {
+    position: relative;
+}
+
+.absolute {
+    position: absolute;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.uppercase {
+    text-transform: uppercase;
+}
+
+.font-bold {
+    font-weight: bold;
+}
+
+.tracking-widest {
+    letter-spacing: 0.1em;
+}
+
+.shadow-2xl {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* SPECIFIC CLASSES */
+.text-green-500 {
+    color: #22c55e;
+}
+
+.text-green-700 {
+    color: #15803d;
+}
+
+.text-green-800 {
+    color: #166534;
+}
+
+.text-green-900 {
+    color: #14532d;
+}
+
+.text-white {
+    color: #fff;
+}
+
+.text-red-500 {
+    color: #ef4444;
+}
+
+.label-text-xs {
+    font-size: 0.75rem;
+}
+
+.text-xxs {
+    font-size: 10px;
+}
+
+.text-3xl {
+    font-size: 1.875rem;
+}
+
+@media (min-width: 768px) {
+    .cyber-container {
+        padding: 3rem;
+    }
+
+    .text-4xl {
+        font-size: 2.25rem;
+    }
+}
+
+/* Canvas de Contraseña */
+#passCanvas {
+    width: 100%;
+    height: 80px;
+    background: #000500;
+    border: 1px solid #003300;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#passCanvas:hover {
+    border-color: #0f0;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+}
+
+/* Slider Custom */
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 2px;
+    background: #0f0;
+    cursor: pointer;
+    margin-top: -7px;
+    box-shadow: 0 0 10px #0f0;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    background: #002200;
+    border-radius: 2px;
+}
+
+/* Checkbox Custom */
+.cyber-check {
+    accent-color: #0f0;
+    transform: scale(1.1);
+}
+
+/* Botón Glitch */
+.btn-glitch {
+    background: rgba(0, 255, 0, 0.05);
+    border: 1px solid #0f0;
+    color: #0f0;
+    padding: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1.125rem;
+}
+
+.btn-glitch:hover {
+    background: #0f0;
+    color: #000;
+    box-shadow: 0 0 25px rgba(0, 255, 0, 0.6);
+}
+
+.btn-glitch:active {
+    transform: scale(0.98);
+}
+
+/* Barra de Entropía */
+#entropy-bar-container {
+    width: 100%;
+    height: 4px;
+    background: #001100;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#entropy-bar {
+    width: 0%;
+    height: 100%;
+    background: #00ff00;
+    box-shadow: 0 0 10px #0f0;
+    transition: width 0.2s;
+}
+
+.entropy-label {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 10px;
+    color: #004400;
+}
+
+.charged .entropy-label {
+    color: #00ff00;
+}
+
+/* Efectos de Pulso y Scanline */
+.animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .5;
+    }
+}
+
+.scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 20;
+    background: linear-gradient(to bottom, transparent, rgba(0, 255, 0, 0.05), transparent);
+    position: absolute;
+    top: -100px;
+    pointer-events: none;
+    animation: scanline 8s linear infinite;
+}
+
+@keyframes scanline {
+    0% {
+        top: -100px;
+    }
+
+    100% {
+        top: 100%;
+    }
+}
+
+/* Grid Layouts */
+.grid {
+    display: grid;
+}
+
+.grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* Labels Checkboxes */
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid rgba(0, 255, 0, 0.1);
+    background: rgba(0, 255, 0, 0.02);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.check-item:hover {
+    border-color: rgba(0, 255, 0, 0.3);
+    background: rgba(0, 255, 0, 0.05);
+}
+
+.label-text {
+    font-size: 0.75rem;
+}
